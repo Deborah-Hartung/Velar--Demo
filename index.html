@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velar — Adoption Risk Demonstration</title>
+<meta name="description" content="A short demonstration of how Velar surfaces behavioural risk before technology investment is committed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0F;
+  --panel:#141418;
+  --panel-2:#1B1B21;
+  --gold:#C8B89A;
+  --cream:#F0EDE8;
+  --line:rgba(200,184,154,0.16);
+  --muted:rgba(240,237,232,0.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:Calibri,Carlito,"Segoe UI",Candara,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+/* ---------- structural type ---------- */
+.wordmark{
+  font-family:Georgia,Gelasio,"Times New Roman",serif;
+  letter-spacing:.34em;
+  font-size:15px;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:block;
+  margin-bottom:14px;
+}
+h1{font-size:36px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+h2{font-size:25px;line-height:1.22;font-weight:600;margin-bottom:12px}
+h3{font-size:18px;font-weight:600;margin-bottom:6px}
+p{margin-bottom:14px}
+.lede{font-size:19px;color:rgba(240,237,232,0.82)}
+.muted{color:var(--muted);font-size:15px}
+.tiny{font-size:13px;line-height:1.5;color:rgba(240,237,232,0.42)}
+
+header{border-bottom:1px solid var(--line);padding:20px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+header .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,237,232,0.38)}
+
+/* ---------- screens ---------- */
+.screen{display:none;padding:46px 0 70px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block;background:var(--gold);color:#0A0A0F;border:none;
+  font-family:inherit;font-size:16px;font-weight:600;
+  padding:14px 30px;cursor:pointer;letter-spacing:.02em;
+  transition:opacity .18s ease;
+}
+.btn:hover{opacity:.86}
+.btn:disabled{opacity:.28;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--line);}
+.linkish{
+  background:none;border:none;color:var(--muted);font-family:inherit;font-size:14px;
+  text-decoration:underline;cursor:pointer;padding:8px 0;
+}
+.linkish:hover{color:var(--cream)}
+a{color:var(--gold)}
+
+/* ---------- intro notice ---------- */
+.notice{
+  border-left:2px solid var(--gold);
+  background:var(--panel);
+  padding:16px 20px;
+  margin:26px 0;
+}
+
+/* ---------- question ---------- */
+.progress{height:2px;background:rgba(200,184,154,0.12);margin-bottom:34px}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .35s ease}
+.qnum{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.qtext{font-size:23px;line-height:1.34;font-weight:400;margin-bottom:30px}
+.scale{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.opt{
+  text-align:left;background:var(--panel);color:var(--cream);
+  border:1px solid transparent;border-left:2px solid rgba(200,184,154,0.18);
+  font-family:inherit;font-size:16px;padding:13px 18px;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;
+}
+.opt:hover{background:var(--panel-2);border-left-color:var(--gold)}
+.opt.picked{background:var(--panel-2);border-left-color:var(--gold);color:var(--gold)}
+.navrow{display:flex;justify-content:space-between;align-items:center}
+
+/* ---------- result ---------- */
+.dial{
+  border:1px solid var(--line);background:var(--panel);
+  padding:30px;margin:28px 0;
+}
+.band{display:flex;gap:4px;margin:20px 0 10px}
+.band i{flex:1;height:6px;background:rgba(200,184,154,0.14);display:block}
+.band i.lit{background:var(--gold)}
+.bandlabels{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,237,232,0.4)}
+.disposition{font-size:30px;color:var(--gold);font-weight:600;line-height:1.2}
+
+/* ---------- form ---------- */
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+input[type=text],input[type=email]{
+  width:100%;background:var(--panel);border:1px solid var(--line);
+  color:var(--cream);font-family:inherit;font-size:16px;padding:12px 14px;
+}
+input:focus,.opt:focus-visible,.btn:focus-visible,.linkish:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:11px;align-items:flex-start;margin:20px 0}
+.check input{margin-top:4px;width:16px;height:16px;flex-shrink:0;accent-color:var(--gold)}
+.check span{font-size:14px;color:rgba(240,237,232,0.7);line-height:1.5}
+
+/* ---------- cohort ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+.tile{background:var(--panel);border-top:2px solid var(--gold);padding:18px}
+.tile b{display:block;font-size:30px;color:var(--gold);font-weight:600;line-height:1.1}
+.tile em{display:block;font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,237,232,0.45);margin-top:7px}
+
+.hm{margin:14px 0 8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;
+  color:rgba(240,237,232,0.45);padding:0 4px 12px;text-align:center;vertical-align:bottom;
+}
+th.rowhead{text-align:left;width:74px}
+td.rowhead{
+  font-size:13px;color:rgba(240,237,232,0.55);padding-right:10px;white-space:nowrap;
+  letter-spacing:.04em;
+}
+td.cell{padding:2px}
+td.cell div{
+  height:26px;background:var(--gold);
+  transform:scale(.4);opacity:0;
+  transition:transform .5s ease,opacity .5s ease;
+}
+.hm.reveal td.cell div{transform:scale(1);opacity:var(--v)}
+.key{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,237,232,0.4);margin-top:6px}
+.key i{display:block;width:120px;height:6px;background:linear-gradient(90deg,rgba(200,184,154,0.06),var(--gold))}
+
+.brief{background:var(--panel);border-left:2px solid var(--gold);padding:22px 24px;margin:26px 0}
+.brief h3{color:var(--gold)}
+.brief ul{margin:12px 0 0 18px}
+.brief li{margin-bottom:9px}
+
+.cta{border-top:1px solid var(--line);margin-top:46px;padding-top:36px}
+.sig{font-family:Georgia,Gelasio,serif;font-style:italic;color:var(--gold);font-size:20px;margin-top:34px}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;margin-top:50px}
+
+@media(max-width:620px){
+  h1{font-size:29px}
+  .qtext{font-size:20px}
+  .tiles{grid-template-columns:1fr}
+  .tile b{font-size:26px}
+  .disposition{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hm td.cell div{transform:none;opacity:var(--v)}
+}
+
+/* ---------- printable report ---------- */
+#report{display:none}
+@media print{
+  @page{margin:16mm 15mm}
+  body{background:#fff;color:#1A1A1E;font-size:11pt;line-height:1.5}
+  header,footer,.screen,.btn,.linkish{display:none!important}
+  #report{display:block!important;max-width:none}
+  #report .rp-head{border-bottom:1.5pt solid #A08E68;padding-bottom:10pt;margin-bottom:22pt;
+    display:flex;justify-content:space-between;align-items:baseline}
+  #report .rp-mark{font-family:Georgia,Gelasio,serif;letter-spacing:.34em;font-size:13pt;color:#8A7852;text-transform:uppercase}
+  #report .rp-date{font-size:9pt;color:#6A6A70;letter-spacing:.1em;text-transform:uppercase}
+  #report h1{font-size:20pt;line-height:1.2;margin-bottom:6pt;color:#1A1A1E}
+  #report h2{font-size:12pt;margin:20pt 0 6pt;color:#8A7852;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  #report p{margin-bottom:9pt}
+  #report .rp-disp{font-size:26pt;color:#8A7852;font-weight:600;line-height:1.1;margin-bottom:4pt}
+  #report .rp-band{display:flex;gap:2pt;margin:10pt 0 4pt}
+  #report .rp-band i{flex:1;height:5pt;background:#E4DFD4;display:block}
+  #report .rp-band i.lit{background:#A08E68}
+  #report .rp-scale{display:flex;justify-content:space-between;font-size:8pt;
+    letter-spacing:.1em;text-transform:uppercase;color:#8A8A90}
+  #report .rp-note{border-left:2pt solid #A08E68;padding-left:12pt;margin:16pt 0}
+  #report ul{margin:0 0 9pt 16pt}
+  #report li{margin-bottom:6pt}
+  #report .rp-foot{border-top:.75pt solid #D8D2C6;margin-top:24pt;padding-top:10pt;
+    font-size:8.5pt;line-height:1.45;color:#6A6A70}
+  #report .rp-sig{font-family:Georgia,Gelasio,serif;font-style:italic;color:#8A7852;font-size:13pt;margin-top:14pt}
+  a{color:#1A1A1E;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="wordmark">Velar</span>
+    <span class="tag">Demonstration</span>
+  </div>
+</header>
+
+<!-- ============ 1. INTRO ============ -->
+<section class="screen on" id="s-intro">
+<div class="wrap">
+  <span class="eyebrow">Adoption Risk</span>
+  <h1>Most AI investment fails on the way to the manager, not on the way to the server.</h1>
+  <p class="lede" style="margin-top:20px">Ten questions. Two minutes. You'll see an illustrative read on your own disposition toward adoption, and then the view a founder actually receives when their management layer is assessed.</p>
+
+  <div class="notice">
+    <p style="margin:0" class="muted">This is a demonstration, not a diagnostic. The questions here are illustrative and drawn from published organisational research — they are not the Adoption Risk Index. The team view you'll see is modelled data. Nothing you enter is stored unless you choose to give us your email at the end.</p>
+  </div>
+
+  <button class="btn" onclick="go('s-q')">Start</button>
+  <p class="tiny" style="margin-top:22px">Predict behaviour. Protect your investment.</p>
+</div>
+</section>
+
+<!-- ============ 2. QUESTIONS ============ -->
+<section class="screen" id="s-q">
+<div class="wrap">
+  <div class="progress"><span id="bar"></span></div>
+  <div class="qnum" id="qnum">Question 1 of 10</div>
+  <p class="qtext" id="qtext"></p>
+  <div class="scale" id="scale"></div>
+  <div class="navrow">
+    <button class="linkish" id="back" onclick="prev()">Back</button>
+    <span class="tiny" id="hint">Choose the answer closest to how things actually are, not how you'd like them to be.</span>
+  </div>
+</div>
+</section>
+
+<!-- ============ 3. RESULT ============ -->
+<section class="screen" id="s-result">
+<div class="wrap">
+  <span class="eyebrow">Your illustrative read</span>
+  <h2 id="dispName">—</h2>
+
+  <div class="dial">
+    <div class="disposition" id="dispTitle">—</div>
+    <div class="band" id="band"></div>
+    <div class="bandlabels"><span>Gatekeeper</span><span>Calibrator</span><span>Accelerator</span></div>
+    <p style="margin-top:22px" id="dispBody"></p>
+    <p class="tiny" style="margin-bottom:0">Illustrative only. A disposition is a starting position, not a verdict — and it is not a measure of competence. The Adoption Risk Index reads considerably more than this, and reads it probabilistically.</p>
+  </div>
+
+  <h3>One manager is not the picture</h3>
+  <p class="muted">A single disposition tells you very little. What determines whether an investment returns is how dispositions distribute across a management layer — and whether the culture around them has room for the behaviour you're asking for. Here's what that looks like.</p>
+  <p style="margin-top:8px">
+    <button class="btn" onclick="go('s-email')">See the team view</button>
+    <button class="btn ghost" onclick="savePdf()" style="margin-left:8px">Download your read</button>
+  </p>
+</div>
+</section>
+
+<!-- ============ 4. EMAIL ============ -->
+<section class="screen" id="s-email">
+<div class="wrap">
+  <span class="eyebrow">Optional</span>
+  <h2>Would you like us to follow up?</h2>
+  <p class="muted">Your read is downloadable on the next screen either way — you don't need to give us anything to keep it. Leave your details only if you'd like us to follow up.</p>
+
+  <div style="margin-top:26px">
+    <div class="field">
+      <label for="f-name">Name</label>
+      <input type="text" id="f-name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="f-email">Email</label>
+      <input type="email" id="f-email" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="f-org">Organisation <span style="text-transform:none;letter-spacing:0;color:rgba(240,237,232,0.35)">— optional</span></label>
+      <input type="text" id="f-org" autocomplete="organization">
+    </div>
+
+    <div class="check">
+      <input type="checkbox" id="f-consent">
+      <span>I'd like Velar to contact me about behavioural risk in AI adoption. You can unsubscribe at any time. See our <a href="https://velarindex.com/privacy" target="_blank" rel="noopener">privacy notice</a>.</span>
+    </div>
+
+    <p class="tiny" id="formmsg" style="min-height:18px"></p>
+
+    <div class="navrow" style="margin-top:10px">
+      <button class="btn" id="sendbtn" onclick="send()">Continue</button>
+      <button class="linkish" onclick="go('s-cohort')">Skip this step</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 5. COHORT ============ -->
+<section class="screen" id="s-cohort">
+<div class="wrap">
+  <span class="eyebrow">Modelled cohort — 18 managers, one organisation</span>
+  <h2>What a founder receives</h2>
+  <p class="muted">Modelled data, built to be representative rather than flattering. Read it as a shape, not as a real company.</p>
+
+  <div class="tiles">
+    <div class="tile"><b>41%</b><em>Adoption probability</em></div>
+    <div class="tile"><b>7 of 18</b><em>Below threshold</em></div>
+    <div class="tile"><b>2</b><em>Functions carrying it</em></div>
+  </div>
+
+  <p>Adoption probability is the modelled likelihood that this management layer converts a technology investment into changed working behaviour within twelve months. At 41%, the investment is more likely to disappoint than to land — and the reason is concentrated, not general.</p>
+
+  <span class="eyebrow" style="margin-top:36px">The heatmap</span>
+  <h3>Where the resistance actually sits</h3>
+  <p class="muted" style="margin-bottom:4px">Each column is a manager. Brighter means more behavioural headroom. The dark columns are where investment quietly stops moving.</p>
+
+  <div class="hm" id="hm">
+    <table id="hmtable"></table>
+  </div>
+  <div class="key"><span>Low</span><i></i><span>High</span></div>
+
+  <div class="brief">
+    <h3>Board briefing — extract</h3>
+    <ul>
+      <li>Risk is not distributed. Eleven of eighteen managers sit at or above threshold; the exposure concentrates in Operations and Finance, where six of the seven below-threshold managers sit.</li>
+      <li>The binding constraint is error tolerance, not capability belief. These managers largely believe their people can do the work. They do not believe the organisation will forgive the learning period.</li>
+      <li>That is a culture signal, not a training gap. Training the managers here would address the wrong variable and consume the budget that could have addressed the right one.</li>
+      <li>Recommended sequence: hold deployment in the two exposed functions, change what gets recognised, re-read in ninety days.</li>
+    </ul>
+  </div>
+
+  <p class="tiny">Two conditions determine whether a transformation investment returns: what the management layer believes and does, and the ceiling the surrounding culture places on how far that behaviour can travel. Reading either one alone produces a confident answer to the wrong question.</p>
+
+  <div class="cta">
+    <span class="eyebrow">What this demonstration cannot do</span>
+    <h2>It cannot tell you about your organisation.</h2>
+    <p class="lede">The real instrument reads your managers, against your culture, and returns where your investment is most likely to be undermined, why, and what to do about it. That starts with a conversation.</p>
+    <p style="margin-top:24px">
+      <a class="btn" href="mailto:hello@velarindex.com?subject=Velar%20briefing%20call">Schedule a briefing call</a>
+      <button class="btn ghost" onclick="savePdf()" style="margin-left:8px">Download your read</button>
+    </p>
+    <p class="sig">Making the invisible, visible.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ PRINTABLE REPORT ============ -->
+<div id="report">
+  <div class="rp-head">
+    <span class="rp-mark">Velar</span>
+    <span class="rp-date" id="rp-date"></span>
+  </div>
+
+  <h1>Adoption Risk — your illustrative read</h1>
+  <p style="color:#6A6A70">A demonstration output. Not a diagnostic instrument.</p>
+
+  <h2>Disposition</h2>
+  <div class="rp-disp" id="rp-disp">—</div>
+  <div class="rp-band" id="rp-band"></div>
+  <div class="rp-scale"><span>Gatekeeper</span><span>Calibrator</span><span>Accelerator</span></div>
+
+  <p style="margin-top:14pt;font-weight:600" id="rp-head">—</p>
+  <p id="rp-body">—</p>
+
+  <div class="rp-note">
+    <p style="margin:0"><b>What this does not tell you.</b> A disposition is a starting position, not a verdict, and it is not a measure of competence. It says nothing about how dispositions distribute across your management layer, and nothing about whether the culture around those managers has room for the behaviour you are asking for. Both are required to estimate whether an investment will return.</p>
+  </div>
+
+  <h2>Reference notes</h2>
+  <p><b>Two conditions determine whether a transformation investment returns.</b> The first is what the management layer believes and does. The second is the ceiling the surrounding culture places on how far that behaviour can travel. Reading either one alone produces a confident answer to the wrong question — which is why capability training so often absorbs a budget without moving an outcome.</p>
+
+  <p><b>The evidence this rests on:</b></p>
+  <ul>
+    <li>95% of companies report no measurable return on their AI spend. <span style="color:#6A6A70">MIT NANDA</span></li>
+    <li>67% of the impact an organisation gets from AI is determined by manager behaviour. <span style="color:#6A6A70">Microsoft Work Trend Index 2026, with Harvard, 20,000 workers</span></li>
+    <li>13% of organisations reward reinvention. <span style="color:#6A6A70">Microsoft Work Trend Index 2026</span></li>
+    <li>Where employers procured AI tools, 30% of employees actively used them. <span style="color:#6A6A70">Behavioural Insights Team × Microsoft, 2025</span></li>
+  </ul>
+
+  <p>The gap between the second figure and the third is the one worth sitting with. Manager behaviour carries most of the outcome, and almost no organisation recognises the behaviour that produces it.</p>
+
+  <h2>What happens next</h2>
+  <p>The Adoption Risk Index reads your managers, against your culture, and returns where your investment is most likely to be undermined, why, and precisely what to do about it. If you would like to see what that looks like for your organisation, book a briefing call at <b>velarindex.com</b>.</p>
+
+  <p class="rp-sig">Making the invisible, visible.</p>
+
+  <div class="rp-foot">
+    Illustrative demonstration. The questions used to produce this read are drawn from published organisational research. They are not the Adoption Risk Index and this result carries no diagnostic weight. The Adoption Risk Index is designed, field-tested, has one confirmed predictive case, and formal validation is staged. Assessment results are never used for compensation, promotion or termination decisions.<br><br>
+    Velar &nbsp;·&nbsp; velarindex.com &nbsp;·&nbsp; Predict behaviour. Protect your investment.
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark">Velar</span>
+    <p class="tiny" style="margin-top:14px">Illustrative demonstration. Questions shown here are not the Adoption Risk Index and results carry no diagnostic weight. The Adoption Risk Index is designed, field-tested, has one confirmed predictive case, and formal validation is staged. Assessment results are never used for compensation, promotion or termination decisions.</p>
+    <p class="tiny"><a href="https://velarindex.com/privacy" target="_blank" rel="noopener">Privacy notice</a> &nbsp;·&nbsp; <a href="https://velarindex.com" target="_blank" rel="noopener">velarindex.com</a></p>
+  </div>
+</footer>
+
+<script>
+/* ====== CONFIG — replace with your Formspree endpoint ====== */
+const FORMSPREE = "https://formspree.io/f/mkoddlbl";
+
+/* ====== items (illustrative, non-proprietary) ====== */
+const ITEMS = [
+  {t:"If I stopped specifying how the work gets done, most of my team would find a better way.", r:false},
+  {t:"When someone uses a new tool badly the first time, that is a cost I have already planned for.", r:false},
+  {t:"I would rather approve the work before it goes out than find out about a problem afterwards.", r:true},
+  {t:"There are things about how this operation really runs that my team knows and I do not.", r:false},
+  {t:"If I removed the reporting I currently ask for, standards would slip.", r:true},
+  {t:"People here try things without waiting for permission.", r:false},
+  {t:"The main obstacle to adopting new tools here is that people do not want to.", r:true},
+  {t:"In the last month I have told my team about something I got wrong.", r:false},
+  {t:"New tools work best when I decide who uses them and when.", r:true},
+  {t:"Someone on my team has changed the way I do something.", r:false}
+];
+const ANCHORS = ["Strongly disagree","Disagree","Slightly disagree","Slightly agree","Agree","Strongly agree"];
+
+const DISPOSITIONS = {
+  Accelerator:{
+    head:"You are likely to be an asset to adoption — and a poor early-warning system.",
+    body:"Your answers lean toward autonomy and a tolerance for the mess of learning. In adoption terms that is the useful disposition: your people will probably try things. The risk it carries is different. Managers in this position tend to assume the rest of the organisation shares their appetite, and are often the last to notice that a rollout has stalled two functions away."
+  },
+  Calibrator:{
+    head:"You hold two positions at once, and which one wins depends on the pressure.",
+    body:"Your answers sit between confidence in your people and a preference for keeping a hand on the outcome. Under normal conditions that reads as good judgement. Under deadline it usually resolves toward control — which is precisely when a new tool needs the opposite. Managers here are the largest group in most organisations and the one where intervention returns the most."
+  },
+  Gatekeeper:{
+    head:"You are carrying more of the outcome personally than the system is designed for.",
+    body:"Your answers lean toward verification, oversight and a low tolerance for visible error. That is rarely a character trait and is usually a rational response to an environment that punishes mistakes. It is also the strongest single predictor of a tool that gets procured, gets trained, and then quietly does not get used."
+  }
+};
+
+let idx=0, answers=new Array(ITEMS.length).fill(null);
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(id==='s-cohort') setTimeout(()=>document.getElementById('hm').classList.add('reveal'),120);
+}
+
+function render(){
+  const it=ITEMS[idx];
+  document.getElementById('qnum').textContent='Question '+(idx+1)+' of '+ITEMS.length;
+  document.getElementById('qtext').textContent=it.t;
+  document.getElementById('bar').style.width=((idx)/ITEMS.length*100)+'%';
+  document.getElementById('back').style.visibility = idx===0?'hidden':'visible';
+  const s=document.getElementById('scale'); s.innerHTML='';
+  ANCHORS.forEach((a,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(answers[idx]===i+1?' picked':'');
+    b.textContent=a;
+    b.onclick=()=>pick(i+1);
+    s.appendChild(b);
+  });
+}
+function pick(v){
+  answers[idx]=v;
+  if(idx<ITEMS.length-1){idx++;render();}
+  else{document.getElementById('bar').style.width='100%';score();go('s-result');}
+}
+function prev(){ if(idx>0){idx--;render();} }
+
+function score(){
+  let total=0;
+  answers.forEach((v,i)=>{ total += ITEMS[i].r ? (7-v) : v; });
+  const pct=Math.round((total-ITEMS.length)/(ITEMS.length*5)*100);
+  let key = pct>=64 ? 'Accelerator' : pct>=38 ? 'Calibrator' : 'Gatekeeper';
+  const d=DISPOSITIONS[key];
+  document.getElementById('dispTitle').textContent=key;
+  document.getElementById('dispName').textContent=d.head;
+  document.getElementById('dispBody').textContent=d.body;
+  const band=document.getElementById('band'); band.innerHTML='';
+  const lit=Math.max(1,Math.round(pct/100*12));
+  for(let i=0;i<12;i++){const el=document.createElement('i');if(i<lit)el.className='lit';band.appendChild(el);}
+  window._velar={disposition:key,index:pct};
+
+  /* fill printable report */
+  document.getElementById('rp-disp').textContent=key;
+  document.getElementById('rp-head').textContent=d.head;
+  document.getElementById('rp-body').textContent=d.body;
+  document.getElementById('rp-date').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const rb=document.getElementById('rp-band'); rb.innerHTML='';
+  for(let i=0;i<12;i++){const el=document.createElement('i');if(i<lit)el.className='lit';rb.appendChild(el);}
+}
+
+function savePdf(){
+  document.title='Velar — Adoption Risk read';
+  window.print();
+}
+
+/* ====== synthetic cohort heatmap ====== */
+const DIMS=["Delegation","Error tolerance","Information flow","Change appetite","Capability belief","Recognition"];
+const COHORT=[
+ [82,74,79,88,85,70],[76,68,72,80,81,64],[71,44,66,62,78,41],[88,80,84,90,86,76],
+ [63,38,58,55,72,36],[79,71,75,77,83,68],[45,26,40,38,61,24],[84,77,80,85,88,73],
+ [58,33,52,49,69,31],[73,62,69,71,79,60],[41,22,36,34,57,21],[80,73,77,81,84,71],
+ [66,47,61,58,74,44],[86,79,83,87,87,75],[38,19,33,31,54,18],[70,55,64,66,76,52],
+ [50,29,45,42,65,27],[77,69,73,79,82,66]
+];
+
+function buildHeatmap(){
+  const t=document.getElementById('hmtable');
+  let html='<thead><tr><th class="rowhead"></th>';
+  COHORT.forEach((_,i)=>{html+='<th>'+String(i+1).padStart(2,'0')+'</th>';});
+  html+='</tr></thead><tbody>';
+  DIMS.forEach((d,r)=>{
+    html+='<tr><td class="rowhead">'+d+'</td>';
+    COHORT.forEach((m,c)=>{
+      const v=m[r]/100;
+      const op=(0.12+v*0.88).toFixed(2);
+      html+='<td class="cell"><div style="--v:'+op+';transition-delay:'+((r*40)+(c*14))+'ms" title="Manager '+String(c+1).padStart(2,'0')+' · '+d+'"></div></td>';
+    });
+    html+='</tr>';
+  });
+  t.innerHTML=html+'</tbody>';
+}
+
+/* ====== email ====== */
+async function send(){
+  const name=document.getElementById('f-name').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const org=document.getElementById('f-org').value.trim();
+  const consent=document.getElementById('f-consent').checked;
+  const msg=document.getElementById('formmsg');
+
+  if(!email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    msg.style.color='#C8B89A';
+    msg.textContent='Enter a valid email address, or skip this step.';
+    return;
+  }
+  const btn=document.getElementById('sendbtn');
+  btn.disabled=true; btn.textContent='One moment…';
+
+  try{
+    await fetch(FORMSPREE,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        name:name,email:email,organisation:org,
+        marketing_consent:consent?'yes':'no',
+        disposition:(window._velar||{}).disposition||'',
+        index:(window._velar||{}).index||'',
+        source:'ARI demonstration'
+      })
+    });
+  }catch(e){ /* continue regardless — never trap the user */ }
+
+  go('s-cohort');
+}
+
+buildHeatmap();
+render();
+</script>
+</body>
+</html>
